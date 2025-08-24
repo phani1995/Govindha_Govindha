@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat Log Amount Labeling</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.min.css">
+    <style>
+        body {
+            margin-top: 50px;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .progress-bar {
+            width: 100%;
+            background-color: #f3f3f3;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .progress-bar-fill {
+            height: 25px;
+            background-color: #4CAF50;
+            text-align: center;
+            line-height: 25px;
+            color: white;
+            transition: width 0.4s ease-in-out;
+            border-radius: 5px;
+        }
+        .chat-log-item {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .chat-log-item p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Chat Log Amount Labeling</h1>
+        
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: {{ progress_percentage }}%">{{ progress_text }}</div>
+        </div>
+
+        {% if chat_item %}
+            <h4>Please input the right amount:</h4>
+            
+            <div class="chat-log-item">
+                <p><strong>Timestamp:</strong> {{ chat_item.timestamp }}</p>
+                <p><strong>User:</strong> {{ chat_item.user }}</p>
+                <p><strong>Message:</strong> {{ chat_item.message }}</p>
+            </div>
+            
+            <form action="/label" method="post">
+                <input type="hidden" name="timestamp" value="{{ chat_item.timestamp }}">
+                
+                <fieldset>
+                    <label for="amount">Amount</label>
+                    <input type="text" id="amount" name="amount" placeholder="e.g., 500.00" required>
+                </fieldset>
+                
+                <button class="button button-clear" type="submit">Submit Amount</button>
+            </form>
+        {% else %}
+            <h3>All chat logs have been labeled!</h3>
+            <p>You can now download the labeled data from your server.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
